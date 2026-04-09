@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: classificationService
+
+server:
+  port: 8082

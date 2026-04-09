@@ -1,0 +1,12 @@
+services:
+  classification:
+    image: classification-service
+    container_name: classification
+    ports:
+      - "8082:8082"
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy
+    container_name: toxiproxy
+    ports:
+      - "8474:8474"
+      - "8666:8666"

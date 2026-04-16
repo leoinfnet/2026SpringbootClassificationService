@@ -1,5 +1,6 @@
 package br.com.infnet.classificationService.controller;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -10,6 +11,10 @@ import java.util.Map;
 @RestController
 @RequestMapping("/classification-rules")
 public class ClassificationRulesController {
+    @Value("${eureka.instance.instance-id}")
+    private String appId;
+
+
     @GetMapping("categories")
     public List<String> listCategories(){
         return List.of(
@@ -27,7 +32,8 @@ public class ClassificationRulesController {
                 "LOW",
                 "MEDIUM",
                 "HIGH",
-                "CRITICAL"
+                "CRITICAL",
+                "Classificado pela instancia" + appId
         );
     }
 
